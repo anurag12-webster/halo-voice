@@ -1,4 +1,4 @@
-"""FastAPI + WebSocket full-duplex voice server for Halo Voice.
+"""FastAPI + WebSocket realtime voice server for Halo Voice.
 
 TTS-agnostic by design: pass any `tts_fn(text) -> tuple[np.ndarray, int]` to
 `create_app()` to attach your preferred TTS backend, or run directly with

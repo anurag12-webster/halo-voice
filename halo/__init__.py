@@ -1,4 +1,4 @@
-"""Halo Voice — Compact 1.1B full-duplex voice model with built-in 8-way turn detection."""
+"""Halo Voice — Compact 1.1B realtime voice model with built-in 8-way turn detection."""
 from __future__ import annotations
 
 from halo.config import Config, Mode, Result, TurnResult

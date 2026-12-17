@@ -11,7 +11,7 @@ from halo.engine import Halo
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="halo",
-        description="Halo Voice 1.1B — full-duplex audio-language model with built-in 8-way turn detection.",
+        description="Halo Voice 1.1B — realtime audio-language model with built-in 8-way turn detection.",
     )
     p.add_argument("audio", nargs="?", help="Path to an input audio file (.wav, .flac, .ogg)")
     p.add_argument("--model", default=DEFAULT_REPO_ID, help="Hugging Face repo ID or local directory")
@@ -21,7 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--chat", type=str, default=None, help="Run a text turn instead of audio")
     p.add_argument("--stream", action="store_true", help="Stream reply clauses as they are generated")
     p.add_argument("--compile", action="store_true", help="Enable torch.compile on CUDA")
-    p.add_argument("--serve", action="store_true", help="Launch the live full-duplex web voice UI")
+    p.add_argument("--serve", action="store_true", help="Launch the live realtime web voice UI")
     p.add_argument("--host", default="127.0.0.1", help="Server host (with --serve)")
     p.add_argument("--port", type=int, default=8000, help="Server port (with --serve)")
     return p

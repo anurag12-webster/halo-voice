@@ -9,12 +9,12 @@
 
 # Halo Voice 1.1B
 
-**Compact, unified full-duplex voice AI.** 1.11B parameters in a single model, built-in 8-way semantic turn detection, dual-speed thinking (`Normal` and `Fast Think`), and **2.68% unseen speech WER**. Runs locally on a single GPU, Apple Silicon (8 GB RAM), or mobile-class hardware (~605 MB at 4-bit) — pair it with any TTS engine you prefer.
+**Compact, unified realtime voice AI.** 1.11B parameters in a single model, built-in 8-way semantic turn detection, dual-speed thinking (`Normal` and `Fast Think`), and **2.68% unseen speech WER**. Runs locally on a single GPU, Apple Silicon (8 GB RAM), or mobile-class hardware (~605 MB at 4-bit) — pair it with any TTS engine you prefer.
 
 - **Hears cleanly:** native FastConformer audio front-end at ~12.5–13 audio tokens/sec (variable length, no 30-second padding), reaching **2.68% WER** on unseen LibriSpeech test-clean.
 - **Built-in 8-way turn detection:** a fused **0.82M** causal head on the shared audio encoder predicts silence, speech, third-party speech, backchannels, interruptions (barge-in), and eager/final turn-end every **320 ms** — no separate VAD model needed.
 - **Two clean thinking speeds:** **Normal** for instant zero-think voice replies, and **Fast Think** for concise burst reasoning (`<think>` under 25 words) before answering.
-- **Lightweight inference engine:** nano-vLLM–inspired cached step decoder with hybrid KV/recurrent state reuse, optional Multi-Token Prediction (MTP) lookahead, `torch.compile` support, clause-level streaming, and a pluggable full-duplex web UI.
+- **Lightweight inference engine:** nano-vLLM–inspired cached step decoder with hybrid KV/recurrent state reuse, optional Multi-Token Prediction (MTP) lookahead, `torch.compile` support, clause-level streaming, and a pluggable realtime web UI.
 
 ## Install
 
@@ -78,7 +78,7 @@ print(turn.label, turn.confidence)
 All 8 states run directly on Halo's shared audio encoder with no second model to load:
 `background_user_silent`, `background_user_speak`, `background_third_party`, `user_turn_taken`, `user_backchannel`, `user_turn_end_eager`, `user_turn_resumed`, `user_turn_end`.
 
-### Live Full-Duplex Voice UI
+### Live Realtime Voice UI
 
 ```bash
 python -m halo --serve --port 8000
@@ -119,7 +119,7 @@ python -m halo clip.wav                              # hear + reply
 python -m halo clip.wav --mode fast_think            # concise burst thinking
 python -m halo clip.wav --transcribe                 # speech-to-text only
 python -m halo --chat "Why is the sky blue?"         # text turn
-python -m halo --serve --port 8000                   # live full-duplex web UI
+python -m halo --serve --port 8000                   # live realtime web UI
 ```
 
 ## Benchmarks
@@ -171,7 +171,7 @@ Built on top of the open [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B
 
 ```bibtex
 @misc{halo2026,
-  title        = {Halo Voice 1.1B: Compact Unified Full-Duplex Audio-Language Model with Built-In 8-Way Turn Detection},
+  title        = {Halo Voice 1.1B: Compact Unified Realtime Audio-Language Model with Built-In 8-Way Turn Detection},
   author       = {Kanade, Anurag},
   year         = {2026},
   howpublished = {\url{https://github.com/anurag12-webster/halo-voice}}

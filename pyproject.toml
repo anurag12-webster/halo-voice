@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "halo-voice"
 version = "0.1.0"
-description = "Compact 1.1B full-duplex voice-to-voice model with built-in 8-way turn detection and dual-speed thinking."
+description = "Compact 1.1B realtime voice AI model with built-in 8-way turn detection and dual-speed thinking."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

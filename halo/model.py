@@ -67,7 +67,7 @@ class UnifiedATDHead(nn.Module):
 
 
 class HaloModel(nn.Module):
-    """Single unified Halo 1.1B full-duplex audio-language and turn-detection model."""
+    """Single unified Halo 1.1B realtime audio-language and turn-detection model."""
 
     def __init__(
         self,
