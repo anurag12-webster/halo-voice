@@ -135,14 +135,13 @@ Evaluated on unseen held-out speech and turn-taking benchmarks with greedy decod
 
 ## Speed & Footprint
 
-Measured on a single NVIDIA H200 in `bfloat16` (eager PyTorch, without custom fused conv kernels):
+Measured on a single GPU in `bfloat16` (eager PyTorch, without custom fused conv kernels) and on Apple M2 (8 GB) with MLX:
 
-| Operation | Latency / Footprint |
-|---|---|
-| 3-second audio encode | **29.2 ms** (~103× real time) |
-| 320 ms 8-way turn detection step | **30.3 ms** (~10.6× real time) |
-| Peak GPU memory (`bfloat16`) | **2.31 GB** |
-| Estimated 4-bit (Q4) edge footprint | **~605 MB** |
+| Variant | Footprint | Speed |
+|---|---|---|
+| **BF16** ([`edwixx/halo-1.1b`](https://huggingface.co/edwixx/halo-1.1b)) | **2.31 GB** GPU VRAM | **29.2 ms** 3s audio encode · **30.3 ms** 320 ms turn step |
+| **MLX 8-bit** ([`edwixx/halo-1.1b-mlx-8bit`](https://huggingface.co/edwixx/halo-1.1b-mlx-8bit)) | **1.14 GB** total (`763 MB` LM + `407 MB` audio/ATD) | **66.2 tok/s** on Apple M2 |
+| **MLX 4-bit** ([`edwixx/halo-1.1b-mlx-4bit`](https://huggingface.co/edwixx/halo-1.1b-mlx-4bit)) | **659 MB** total (`404 MB` LM + `255 MB` audio/ATD) | **82.2 tok/s** on Apple M2 |
 
 ## How it works
 
