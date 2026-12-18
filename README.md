@@ -164,8 +164,7 @@ Built on top of the open [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B
 
 ## License
 
-- **Inference codebase (this repository):** [Apache 2.0](LICENSE).
-- **Model weights (`edwixx/halo-1.1b`):** see the [Hugging Face model card](https://huggingface.co/edwixx/halo-1.1b) for weight licensing terms.
+[Apache 2.0](LICENSE).
 
 ## Citation
 
